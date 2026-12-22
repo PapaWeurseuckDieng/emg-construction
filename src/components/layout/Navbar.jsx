@@ -55,6 +55,7 @@ export default function Navbar() {
   const tone = solid ? 'dark' : 'light'
 
   return (
+    <>
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-out-expo ${
         hidden && !open ? '-translate-y-full' : 'translate-y-0'
@@ -104,11 +105,15 @@ export default function Navbar() {
         </div>
       </nav>
 
-      {/* Menu plein écran — mobile/tablette */}
+    </header>
+
+      {/* Menu plein écran — mobile/tablette.
+          Placé HORS du <header> : le header est animé (translate / flou),
+          ce qui confinerait un élément « fixed » à ses 80 px de hauteur. */}
       <div
         id="menu-mobile"
         ref={menuRef}
-        className={`blueprint-grid fixed inset-0 bg-brand-900 transition-[clip-path] duration-700 ease-out-expo lg:hidden ${
+        className={`blueprint-grid fixed inset-0 z-40 bg-brand-900 transition-[clip-path] duration-700 ease-out-expo lg:hidden ${
           open ? '[clip-path:inset(0_0_0_0)]' : 'pointer-events-none [clip-path:inset(0_0_100%_0)]'
         }`}
       >
@@ -133,6 +138,6 @@ export default function Navbar() {
           </li>
         </ul>
       </div>
-    </header>
+    </>
   )
 }
