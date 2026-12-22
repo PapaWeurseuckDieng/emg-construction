@@ -1,0 +1,90 @@
+/* =====================================================================
+   EMG Construction — Feuille de style globale (Tailwind CSS v4)
+   Palette tirée du logo : bleu roi, bleu marine, noir, gris acier.
+   ===================================================================== */
+@import 'tailwindcss';
+@import '@fontsource-variable/archivo/wdth.css'; /* titres : largeur variable (effet "étendu" du logo) */
+@import '@fontsource-variable/inter';            /* texte courant */
+
+@theme {
+  /* --- Couleurs de marque --- */
+  --color-brand-50: #eef4fc;
+  --color-brand-100: #d6e4f7;
+  --color-brand-300: #6ea3e6;
+  --color-brand-400: #2f7de1;
+  --color-brand-500: #0056b5; /* bleu du logo */
+  --color-brand-600: #00489a;
+  --color-brand-700: #063472; /* bleu marine du logo */
+  --color-brand-800: #05254f;
+  --color-brand-900: #07111f; /* fond sombre principal */
+  --color-ink: #0b0d12;       /* noir du logo */
+  --color-steel-300: #c4cad4;
+  --color-steel-400: #9aa3b2;
+  --color-steel-500: #6b7484;
+  --color-paper: #f4f5f7;     /* fond clair, légèrement chaud */
+
+  /* --- Typographies --- */
+  --font-display: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  /* --- Courbes d'animation --- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-paper text-ink font-sans;
+  }
+  ::selection {
+    @apply bg-brand-500 text-white;
+  }
+  /* Focus visible pour la navigation au clavier (accessibilité) */
+  :focus-visible {
+    outline: 2px solid var(--color-brand-400);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* Titre "étendu" à la manière du mot CONSTRUCTION dans le logo */
+  .font-wide {
+    font-family: var(--font-display);
+    font-stretch: 125%;
+    letter-spacing: -0.01em;
+  }
+  /* Petit sur-titre en capitales, précédé d'un trait */
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.25em];
+  }
+  .eyebrow::before {
+    content: '';
+    @apply block h-px w-8 bg-current;
+  }
+  .container-site {
+    @apply mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-12;
+  }
+  /* Trame "plan d'architecte" réutilisable en fond */
+  .blueprint-grid {
+    background-image:
+      linear-gradient(rgba(110, 163, 230, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(110, 163, 230, 0.08) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+}
+
+/* Respect de la préférence "réduire les animations" du système */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
